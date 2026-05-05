@@ -143,7 +143,7 @@ func (s *Store) GetChannels() ([]Channel, error) {
 	}
 	defer rows.Close()
 
-	var out []Channel
+	out := []Channel{}
 	for rows.Next() {
 		var c Channel
 		if err := rows.Scan(&c.ID, &c.Name, &c.URL, &c.GroupTitle, &c.Logo); err != nil {
@@ -177,7 +177,7 @@ func (s *Store) GetSchedules() ([]Schedule, error) {
 	}
 	defer rows.Close()
 
-	var out []Schedule
+	out := []Schedule{}
 	for rows.Next() {
 		var sc Schedule
 		var enabled int
@@ -259,7 +259,7 @@ func (s *Store) GetRecordings() ([]Recording, error) {
 	}
 	defer rows.Close()
 
-	var out []Recording
+	out := []Recording{}
 	for rows.Next() {
 		var r Recording
 		if err := rows.Scan(&r.ID, &r.ScheduleID, &r.ChannelID, &r.ChannelName,

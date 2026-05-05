@@ -26,6 +26,7 @@ Flags:
 | `-recordings` | `./recordings` | Where to store `.mkv` files |
 | `-m3u` | Phoenix playlist | M3U source URL |
 | `-addr` | `:8080` | Listen address |
+| `-ffmpeg` | `ffmpeg` (PATH) | Path to ffmpeg binary |
 
 ### API
 

@@ -21,15 +21,20 @@ type Scheduler struct {
 	activeProcs map[int64]*exec.Cmd  // recordingID -> ffmpeg process
 	store       *store.Store
 	outputDir   string
+	ffmpegPath  string
 }
 
-func New(s *store.Store, outputDir string) *Scheduler {
+func New(s *store.Store, outputDir, ffmpegPath string) *Scheduler {
+	if ffmpegPath == "" {
+		ffmpegPath = "ffmpeg"
+	}
 	return &Scheduler{
 		cron:        cron.New(),
 		entries:     make(map[int]cron.EntryID),
 		activeProcs: make(map[int64]*exec.Cmd),
 		store:       s,
 		outputDir:   outputDir,
+		ffmpegPath:  ffmpegPath,
 	}
 }
 
@@ -122,7 +127,7 @@ func (s *Scheduler) record(sc store.Schedule) {
 
 	log.Printf("recording START: %s → %s (duration: %ds)", sc.Name, outPath, sc.DurationSeconds)
 
-	cmd := exec.Command("ffmpeg",
+	cmd := exec.Command(s.ffmpegPath,
 		"-y",                                         // overwrite
 		"-i", ch.URL,                                 // input stream
 		"-t", fmt.Sprintf("%d", sc.DurationSeconds),  // duration

@@ -17,6 +17,7 @@ func main() {
 	recordingsDir := flag.String("recordings", "./recordings", "Directory to store recordings")
 	m3uURL := flag.String("m3u", "https://iptv-org.github.io/iptv/cities/usphx.m3u", "M3U playlist URL")
 	addr := flag.String("addr", ":8080", "Listen address")
+	ffmpegPath := flag.String("ffmpeg", "", "Path to ffmpeg binary (default: ffmpeg in PATH)")
 	flag.Parse()
 
 	if err := os.MkdirAll(*recordingsDir, 0755); err != nil {
@@ -30,7 +31,7 @@ func main() {
 	defer db.Close()
 
 	parser := m3u.NewParser(*m3uURL)
-	sched := scheduler.New(db, *recordingsDir)
+	sched := scheduler.New(db, *recordingsDir, *ffmpegPath)
 
 	// Refresh channels on startup
 	log.Println("Fetching M3U channels...")
